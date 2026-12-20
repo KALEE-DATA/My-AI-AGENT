@@ -2,3 +2,5 @@ google-genai
 python-dotenv
 pillow
 streamlit
+pyttsx3
+sounddevice
