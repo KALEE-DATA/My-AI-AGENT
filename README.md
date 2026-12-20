@@ -10,6 +10,8 @@ A personal AI agent for my Windows laptop. I type a command in plain English, an
 
 Built with Python and the Gemini API. It has a terminal mode and a Streamlit chat page.
 
+![Chat page demo](chat-demo.png)
+
 
 
 What it can do
