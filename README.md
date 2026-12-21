@@ -15,6 +15,7 @@ Built with Python and the Gemini API. It has a terminal mode, a Streamlit chat p
 - Save and show notes
 - Remember facts about me between sessions (long-term memory)
 - Listen to my voice commands and speak the replies (voice mode)
+- Answer questions from my own notes and PDFs (study helper using RAG)
 
 Example commands:
 
@@ -41,6 +42,7 @@ Long-term memory is a text file that is loaded into the agent's instructions eac
 - Pillow (screenshots)
 - python-dotenv (secret key handling)
 - sounddevice (microphone) and pyttsx3 (speech)
+- Gemini embeddings, numpy and pypdf (study helper)
 
 ## Setup (Windows)
 
@@ -82,6 +84,8 @@ python -m streamlit run app.py
 python voice.py
 ```
 
+8. Optional study helper: create a folder named study_notes, put your .txt, .md or PDF notes in it, then run python rag.py and type rebuild. After that, ask the agent things like "Using my notes, what is NameNode?"
+
 ## Notes
 
 - The free Gemini tier has daily request limits, so heavy use may hit a quota error.
@@ -95,3 +99,4 @@ python voice.py
 - Handling API errors, such as busy servers and quota limits
 - Building a simple chat interface with Streamlit
 - Adding voice input and spoken replies
+- How RAG works: chunking documents, embeddings and semantic search over my own notes
