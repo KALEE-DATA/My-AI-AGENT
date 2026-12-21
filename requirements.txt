@@ -4,3 +4,5 @@ pillow
 streamlit
 pyttsx3
 sounddevice
+numpy
+pypdf

@@ -9,6 +9,7 @@ from dotenv import load_dotenv
 from google import genai
 from google.genai import types
 from PIL import ImageGrab
+import rag
 
 load_dotenv()
 client = genai.Client()
@@ -161,6 +162,21 @@ def load_memory() -> str:
         return f.read().strip()
 
 
+def search_my_notes(question: str) -> str:
+    """Searches the user's own study notes and returns the most relevant parts.
+    Use this whenever the user asks about their notes, their subjects or what they studied.
+
+    Args:
+        question: The question to look up in the notes, for example how to reduce overfitting
+    """
+    try:
+        results = rag.search_notes(question, top_k=2)
+    except Exception as e:
+        return f"Could not search the notes: {e}"
+    if not results:
+        return "No notes found. Add files to the study_notes folder."
+    return "\n\n".join(f"[from {chunk['source']}] {chunk['text']}" for score, chunk in results)
+
 # ---------- AGENT ----------
 memory_text = load_memory()
 
@@ -176,6 +192,7 @@ TOOLS = [
     open_website, search_youtube, search_google, open_app,
     get_time, get_battery, take_screenshot,
     save_note, show_notes, remember_fact,
+    search_my_notes,
 ]
 
 chat = client.chats.create(
