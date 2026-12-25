@@ -10,6 +10,7 @@ from google import genai
 from google.genai import types
 from PIL import ImageGrab
 import rag
+import random
 
 load_dotenv()
 client = genai.Client()
@@ -177,6 +178,31 @@ def search_my_notes(question: str) -> str:
         return "No notes found. Add files to the study_notes folder."
     return "\n\n".join(f"[from {chunk['source']}] {chunk['text']}" for score, chunk in results)
 
+def quiz_me_from_notes(topic: str = "") -> str:
+    """Starts a viva or exam practice question taken from the user's own study notes.
+    Use this when the user says things like quiz me, test me or ask me a question.
+
+    Args:
+        topic: Optional subject to quiz on, for example HDFS or MapReduce. Leave empty for a random question.
+    """
+    try:
+        if topic.strip():
+            chunks = [chunk for score, chunk in rag.search_notes(topic, top_k=3)]
+        else:
+            chunks = rag.load_chunks()
+    except Exception as e:
+        return f"Could not read the notes: {e}"
+    if not chunks:
+        return "No notes found. Add files to the study_notes folder."
+    chunk = random.choice(chunks)
+    return (
+        "QUIZ RULES: Choose exactly ONE question from the notes below and ask the user "
+        "only that question. Do NOT reveal the answer yet. Wait for the user's reply. "
+        "When they answer, say whether they were right, give the correct answer from the "
+        "notes in one short sentence, and offer another question.\n\n"
+        "NOTES:\n" + chunk["text"]
+    )
+
 # ---------- AGENT ----------
 memory_text = load_memory()
 
@@ -192,7 +218,7 @@ TOOLS = [
     open_website, search_youtube, search_google, open_app,
     get_time, get_battery, take_screenshot,
     save_note, show_notes, remember_fact,
-    search_my_notes,
+    search_my_notes, quiz_me_from_notes,
 ]
 
 chat = client.chats.create(
