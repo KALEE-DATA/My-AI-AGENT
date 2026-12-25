@@ -16,6 +16,7 @@ Built with Python and the Gemini API. It has a terminal mode, a Streamlit chat p
 - Remember facts about me between sessions (long-term memory)
 - Listen to my voice commands and speak the replies (voice mode)
 - Answer questions from my own notes and PDFs (study helper using RAG)
+- Quiz me from my notes for viva and exam practice
 
 Example commands:
 
